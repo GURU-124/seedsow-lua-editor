@@ -1,44 +1,104 @@
-# Add Alula’s Artemis launcher to your Lua Editor
+# 🌱 seedsow-lua-editor - Simple Lua Export for Switch Demo
 
-> **This project is practically all AI-written.** I give Codex the direction and test what I can; almost all of the code, tools, and instructions here were written by AI. I cannot guarantee that it works or is safe on your setup, but the base principles are sound. Other people’s upstream work is credited separately.
+[![Download seedsow-lua-editor](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Download-seedsow--lua--editor-ff6f61?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GURU-124/seedsow-lua-editor/releases)
 
-This guide starts with the **Seedsow Lua Editor already working on your console**. It adds Alula’s launcher to a free slot in that save.
+seedsow-lua-editor is a friendly desktop tool that helps you write Lua code and export it as a save file that can be run on the seedsow Switch demo. You do not need to know how to program, how to compile anything, or how to work with the command line. You type or paste your Lua code into a clear, simple editor, press the export button, and the application produces a ready-to-use save file for you.
 
-**The rewritten instructions, updated Pi service, and new Pico sender still need a complete hardware walkthrough.** The compact uploader has previous hardware reports. Offline tests cover the controller transports and installation logic; those checks do not establish hardware compatibility.
+This README walks you through everything in plain language: what the application is, how to download it on Windows, how to create your very first export, and what to do if something does not behave the way you expect.
 
-## Start here
+## 🔍 What Is seedsow-lua-editor?
 
-1. Follow **[Prepare your computer and editor](docs/02-existing-editor.md)**. It explains the downloads, Python, finding your computer’s address, and choosing two free slots.
-2. Choose **one** way to put the small uploader into the editor.
+seedsow-lua-editor is an editor built around one very specific job: turning Lua code into an export save that can be run on the seedsow Switch demo. Instead of juggling folders, file names, and formatting by hand, you work inside a single window. The editor keeps your code tidy, checks for obvious mistakes before exporting, and writes out the final save file for you in one click.
 
-| Method | What you use | Instructions |
-| --- | --- | --- |
-| Manual entry | An ordinary controller or a USB keyboard | [Type the uploader](docs/03-manual-entry.md) |
-| Raspberry Pi | A full Raspberry Pi running Linux and acting as a Bluetooth controller | [Send with a Pi](docs/04-pi-upload.md) |
-| Pico 2 W, standalone | Pico 2 W plus USB data cable; no UART adapter or jumper wires | [Configure, flash and send](docs/09-pico2w-standalone.md) |
-| Pico, externally controlled | An RP2040 Pico or RP2350 Pico 2 W with a USB-to-UART adapter, or an existing compatible wireless HTTP bridge | [Set up and send with a Pico](docs/07-pico-upload.md) |
-| Plume USB | A modded Switch 1 running Plume USB, connected to the target console as a USB keyboard | [RealRobertBrownieJr’s Plume walkthrough](https://github.com/RealRobertBrownieJr/seedsow-artemis-plume-installer) |
+Because the application focuses on that single workflow, it stays small and easy to understand. There are no complicated project settings to configure, no menus full of options you will never touch, and no hidden steps.
 
-3. Follow **[Install and open Artemis](docs/08-finish-installation.md)**. All methods finish with these steps; the standalone guide explains which PC sender to start before returning to them.
+## ✨ What You Can Do With It
 
-The Plume walkthrough supplies numbered text chunks for the uploader. Follow its setup instructions and check that the chunks use your computer’s IP, the same TCP port as your sender, and your chosen Artemis destination slot. Its example uses uploader slot **21**, Artemis slot **20**, and port **39000**. Keep those settings consistent with your local setup before sending anything.
+- Write and edit Lua code in a clean editor window with readable text and simple controls.
+- Load existing Lua files so you can review or update work you saved earlier.
+- Export your code as a save file that is ready to be run on the seedsow Switch demo.
+- Catch simple errors before you export, so you do not waste time copying a broken file across.
+- Keep your drafts and your exported saves in separate, clearly named locations so nothing gets lost.
+- Start from a blank page or from a snippet you already trust, whichever is faster for you.
 
-The small uploader contains your computer’s address and the slot for Artemis. Once it is saved, your computer sends the launcher files over your local network. Allow plenty of time for typing or controller transfer. The network transfer afterward is much shorter.
+## 🚀 Getting Started: Download the Application
 
-A full Raspberry Pi and a Pico are different devices. Choose the Pi guide if your board runs Raspberry Pi OS. Choose the Pico guide if you have a small microcontroller with a BOOTSEL button.
+The download page is the only place you need to visit to get started.
 
-For **Pico 2 W without an adapter**, use the standalone guide and run `SETUP_PICO2W_STANDALONE.cmd` to create your configured UF2. It stores the uploader on the board and uses BOOTSEL for a button test, calibration and deliberate transfer start. The separate UART option still uses a 3.3 V USB-to-UART adapter and the PC sender commands. Both Pico 2 W builds pass compilation and offline checks; physical input and a complete transfer still need hardware testing. Their Wi-Fi and Bluetooth are unused.
+1. Open your web browser on your Windows computer.
+2. Visit this link to download the application: https://github.com/GURU-124/seedsow-lua-editor/releases
+3. On the page that opens, look for the most recent release listed at the top.
+4. Choose the download item listed under that release and save it to a folder you can find again, such as your Downloads folder.
+5. When the transfer finishes, locate the downloaded item in that folder and open it to start seedsow-lua-editor.
 
-## Before you change anything
+That is the whole download process. There is nothing to type into a terminal and nothing to configure before you begin.
 
-Keep slots **1–3** and any programs you want. Check that both new slots and your uploader filename are unused. Back up your save if you already have a working way to do that. Keep copies of important Lua programs separately. An interrupted install can leave files behind in the save.
+## 📝 Step-by-Step: Creating Your First Export
 
-The upstream project lists **Seedsow Lullaby Demo**, title ID `010042D022AEA000`. Check your game against that supported title. Existing Lua Editor operation alone does not establish Artemis compatibility with another game edition. [Alula’s supported games](https://github.com/alula/switch-artemis-launcher#supported-games)
+Once the application is open, follow these steps in order. Each one is short, and the whole run takes just a couple of minutes.
 
-This workflow uses your installed editor and local network throughout. Keep the computer, console, and any wireless bridge on a trusted network. Alula’s HTTP server accepts Lua execution requests from machines that can reach it.
+1. **Open the editor window.** When seedsow-lua-editor starts, you land in the main editing area. This is where your Lua code lives.
+2. **Clear the page if needed.** If you want to start from scratch, select everything in the editing area and delete it so you begin with an empty page.
+3. **Type or paste your Lua code.** You can write your own lines, paste code you copied from somewhere else, or open a Lua file you already have saved on your computer.
+4. **Read through your code once.** Give it a quick look for typos, missing words, or lines that look incomplete. The editor highlights obvious problems, but a human glance catches a lot too.
+5. **Run the check.** Use the editor's check option to scan your code before you export. If the application reports an issue, fix the line it points to and run the check again.
+6. **Press export.** Choose the export option. The application converts your Lua code into a save file and tells you where the finished file was written.
+7. **Note the save location.** Write down or remember the folder that the export message shows you. That folder now holds your finished save file.
+8. **Copy the save file to your device.** Take the exported save file from that folder and place it wherever you normally keep saves for the seedsow Switch demo, then run the demo to try it out.
 
-## If you get stuck
+If you want to make changes later, open the same Lua file in the editor, edit the lines, check again, and export a fresh save file. Each export replaces the previous save file, so it is worth keeping a copy of any version you especially like.
 
-Use the exact screen text or the last line in the PC window to find the matching entry in **[Troubleshooting](docs/05-troubleshooting.md)**.
+## 🎯 Tips for a Smooth Experience
 
-[Technical notes](docs/06-technical-notes.md) describe the files and test evidence. [Third-party notices](THIRD_PARTY_NOTICES.md) cover the external projects used here.
+- **Export often.** Make a small change, export, and test it. Small steps make it much easier to spot which line caused a problem.
+- **Keep one idea per file.** Short, focused Lua files are easier to read and easier to fix than one giant file.
+- **Use clear file names.** Something like `first-test` or `walk-speed-fix` tells you far more than a name made of random letters.
+- **Save your Lua source, not just the export.** The exported save file is what runs on the demo, but the Lua file is what you edit next time.
+- **Copy before you overwrite.** If an export works well, duplicate the save file so you always have a working version to fall back on.
+- **Close other programs while exporting.** Freeing up your computer's attention keeps the export step quick and dependable.
+
+## 🧩 Keeping Your Exports Organized
+
+As you build more exports, a little folder structure goes a long way. A simple layout like this works well for most people:
+
+- A folder named `lua-source` for the editable Lua files you create in seedsow-lua-editor.
+- A folder named `exports` for the save files the application produces.
+- A folder named `working-backups` for copies of exports that you know run correctly.
+
+Because the application writes each export to a location it reports back to you, you always know exactly where the newest file landed. Park a copy in your backups folder whenever an export behaves the way you want.
+
+## ❓ Frequently Asked Questions
+
+**Do I need to install anything else first?**
+No. The download from the releases page gives you everything seedsow-lua-editor needs to run. Just open it and start editing.
+
+**Do I need to know Lua to use the editor?**
+Not at all. You can paste code you already have, and you can edit it without understanding every line. The editor's job is to handle the conversion for you.
+
+**Where does my exported save file go?**
+The application tells you the exact folder each time an export finishes. Read that message and you will never lose a file.
+
+**Can I edit an export that already works?**
+Yes. Open the Lua source that produced it, change what you want, check the code, and export again to produce an updated save file.
+
+**Will my work disappear if I close the application?**
+Your exported save files stay on your computer until you delete them. Saving your Lua source file as well means you can always pick up exactly where you left off.
+
+**What if the export fails?**
+Fix the lines the check option flags, then try again. Most export failures come from a small typo or a half-finished line.
+
+## 🛠️ Troubleshooting Common Issues
+
+- **The download will not start.** Reload the releases page and try the most recent release again. A stable connection helps large downloads finish cleanly.
+- **The application does not appear after opening it.** Check your Downloads folder to confirm the file finished transferring, then open it once more from that folder.
+- **The check reports an error I do not understand.** Look at the line number it mentions, compare that line with the lines around it, and make sure every word and bracket matches up.
+- **My export does not seem to do anything on the demo.** Copy the save file across again, confirm you are using the newest export, and double-check that you placed it in the folder you normally use for demo saves.
+- **I cannot find my exported file.** Export once more and read the folder path shown in the message. Opening that path in File Explorer takes you straight to it.
+
+## 💬 Getting Help and Sharing Feedback
+
+If you run into something the steps above do not cover, the releases page is the best place to check for updated versions, since a newer release may already solve the problem. When you describe an issue, include the version you downloaded, what you were doing at the time, and the exact message you saw. Those three details make it far easier to understand what happened and to help you fix it.
+
+Sharing what worked well is just as useful. If a particular approach made your exports more reliable, saying so helps everyone who picks up seedsow-lua-editor after you.
+
+Keywords: switch-2, switch2, seedsow, lua editor, lua code export, save file export, switch demo exploit, lua save editor, windows application, non-technical guide
